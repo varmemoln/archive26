@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#e6e5e2;user-select:none}
+#space,#grid,dialog,#veil{position:fixed;inset:0}
+#space{cursor:grab;touch-action:none;isolation:isolate;overflow:hidden}
+body{background:radial-gradient(ellipse at 48% 48%,#faf9f6 0%,#efeeeb 45%,transparent 84%),linear-gradient(165deg,#dededc,#eeedea 40%,#d6d6d4)}
+body{background-attachment:fixed}
+button{border:none;background:none;padding:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#space button,#frame{position:absolute;left:50%;top:50%;cursor:zoom-in;will-change:transform}
+#grid{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:5vh 4vw 130px;background:#f4f3f0}
+#grid>div{position:relative;width:100%}
+#grid button{position:absolute;display:block;margin:0;cursor:zoom-in;appearance:none}
+#controls{z-index:5;white-space:nowrap;position:fixed;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+#toggle{display:flex;align-items:center;gap:9px;color:white;background:#20201ff5;border-radius:32px;padding:12px 18px;font:13px Arial,sans-serif;letter-spacing:-.15px;transition:background .2s}
+#toggle:hover{background:#000}
+#toggle[aria-expanded=true] svg{transform:rotate(45deg) scale(.86)}
+dialog{background:transparent;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;cursor:zoom-out}
+dialog::backdrop{background:transparent}
+#veil{background:#efeeeb;opacity:0}
+#frame{cursor:default}
+#frame img{position:absolute;inset:0}
+#frame{will-change:auto}
+#space button{top:calc(50% - 31px);cursor:pointer}
+#space.grabbing,#space.grabbing button{cursor:grabbing}
+#space[hidden],#grid[hidden]{display:none}
+#hint{font:13px Arial,sans-serif;letter-spacing:-.15px;padding:0 17px;border-radius:32px;border:1px solid #28282596;background:#f6f5f0e8;color:#242422;transition:background .18s,border-color .18s}
+#hint:disabled{opacity:1;cursor:default}
+#hint:hover{border-color:#282825;background:#fff}
+#space button img{transition:transform .19s ease-out}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ #space:not(.grabbing):not([inert]) button:hover img{transform:scale(1.055)}
+}
+
+#shade,#contact{position:fixed;pointer-events:none}
+#shade{left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(52,46,40,.115),rgba(52,46,40,.054) 38%,transparent 72%);filter:blur(8px)}
+#contact{inset:0}
+#comparison{position:fixed;left:20px;top:20px;display:grid;gap:6px;z-index:6}
+#comparison div{display:flex;padding:3px;background:#ffffffed;border:1px solid #0001;border-radius:22px}
+#comparison button{flex:1;white-space:nowrap;font:12px Arial,sans-serif;padding:8px 13px;border-radius:20px}
+#comparison button[aria-pressed=true]{color:white;background:#222}
+body:has(#grid:not([hidden])) :is(#comparison,#shade,#contact){display:none}
+.still #controls{display:none}
+.still #space button{cursor:default}

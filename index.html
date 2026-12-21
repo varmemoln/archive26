@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фотоархив · 65</title>
+<link rel="stylesheet" href="style.css">
+<main id="space" aria-label="Пространственная галерея"></main>
+<section id="grid" aria-label="Все фотографии" hidden></section>
+<div id="controls">
+<button type="button" id="hint" disabled>Крути быстрее</button>
+<button id="toggle" aria-controls="grid" aria-expanded="false"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M0 0h5v5H0zM7 0h5v5H7zM0 7h5v5H0zM7 7h5v5H7z"/></svg><span>Все фото</span></button>
+</div>
+<dialog aria-label="Просмотр фотографии"><div id="veil"></div><div id="frame"></div></dialog>
+<script src="archive.js"></script>
+<script src="gallery.js"></script>
+</html>

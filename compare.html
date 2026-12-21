@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Фотоархив · Сравнение теней</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f7;color:#222;font:14px Arial,sans-serif}
+header{height:52px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+a{color:inherit;text-underline-offset:3px}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,calc((100vh - 54px)/2));gap:2px;background:#fff}
+section{position:relative;overflow:hidden}
+iframe{position:absolute;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:none;pointer-events:none}
+span{position:absolute;top:12px;left:12px;background:#fffc;border-radius:20px;padding:7px 12px;font-size:12px}
+</style>
+<header>Фотоархив · 65 <a href="./index.html?compare=1">Сравнить на весь экран ↗</a></header>
+<main>
+<section><iframe title="Изнутри без теней" src="index.html?still=in&shadow=off"></iframe><span>Изнутри · без теней</span></section>
+<section><iframe title="Изнутри с тенями" src="index.html?still=in"></iframe><span>Изнутри · с тенями</span></section>
+<section><iframe title="Снаружи без теней" src="index.html?still=out&shadow=off"></iframe><span>Снаружи · без теней</span></section>
+<section><iframe title="Снаружи с тенями" src="index.html?still=out"></iframe><span>Снаружи · с тенями</span></section>
+</main></html>
